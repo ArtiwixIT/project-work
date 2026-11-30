@@ -2,11 +2,17 @@ const buttonToDo = document.getElementById('add-todo-btn');
 const buttonInProgress = document.getElementById('add-in-progress-btn');
 const buttonReview = document.getElementById('add-review-btn');
 const buttonDone = document.getElementById('add-done-btn');
+const buttonDeadline = document.getElementById('deadline-todo-btn');
 
 const inputToDo = document.querySelector('#to-do .task-input');
 const inputInProgress = document.querySelector('#in-progress .task-input');
 const inputReview = document.querySelector('#review .task-input');
 const inputDone = document.querySelector('#done .task-input');
+
+const inputDeadlineToDo = document.querySelector('#to-do .date-input');
+const inputDeadlineInProgress = document.querySelector('#in-progress .date-input');
+const inputDeadlineReview = document.querySelector('#review .date-input');
+const inputDeadlineDone = document.querySelector('#done .date-input');
 
 
 const containerToDo = document.getElementById('task-todo');
@@ -42,6 +48,7 @@ function loadTasks(task) {
 }
 
 loadTasks();
+initDropZones();
 
 function renderTask(task) {
     const columnElement = document.getElementById('task-' + task.column);
@@ -50,6 +57,7 @@ function renderTask(task) {
     }
 
     const newTask = document.createElement('div');
+    const deadline = document.createElement('div');
     const buttons = document.createElement('div');
     const deleteButton = document.createElement('button');
     const editButton = document.createElement('button');
@@ -57,14 +65,18 @@ function renderTask(task) {
     newTask.id = task.id;
 
     newTask.classList.add('task-item');
+    warningTaskColor(newTask, task.rawDate, task.column);
+    deadline.classList.add('task-deadline');
     buttons.classList.add('task-buttons');
     editButton.classList.add('edit-button');
     deleteButton.classList.add('delete-button');
 
     newTask.textContent = task.text;
+    deadline.textContent = 'Срок: ' + task.deadline;
     editButton.textContent = '✎';
     deleteButton.textContent = '✕';
 
+    newTask.appendChild(deadline);
     buttons.appendChild(editButton);
     buttons.appendChild(deleteButton);
     newTask.appendChild(buttons);
@@ -77,23 +89,28 @@ function renderTask(task) {
 
 function addTask(value) {
     let currentInput;
+    let currentDate;
     let currentContainer;
     
     switch (value) {
         case 'todo':
             currentInput = inputToDo;
+            currentDate = inputDeadlineToDo;
             currentContainer = containerToDo;
             break;
         case 'in-progress':
             currentInput = inputInProgress;
+            currentDate = inputDeadlineInProgress;
             currentContainer = containerInProgress;
             break;
         case 'review':
             currentInput = inputReview;
+            currentDate = inputDeadlineReview;
             currentContainer = containerReview;
             break;
         case 'done':
             currentInput = inputDone;
+            currentDate = inputDeadlineDone;
             currentContainer = containerDone;
             break;
         default:
@@ -102,12 +119,17 @@ function addTask(value) {
     }
 
     const taskText = currentInput.value;
+    const rawDate = currentDate.value;
+    const taskDate = convertDate(currentDate.value);
+
+
     if (taskText === '') {
         alert('Введите задачу');
         return;
     }
 
     const newTask = document.createElement('div');
+    const deadline = document.createElement('div');
     const buttons = document.createElement('div');
     const deleteButton = document.createElement('button');
     const editButton = document.createElement('button');
@@ -115,14 +137,18 @@ function addTask(value) {
     newTask.id = crypto.randomUUID();
 
     newTask.classList.add('task-item');
+    warningTaskColor(newTask, rawDate, value);
+    deadline.classList.add('task-deadline');
     buttons.classList.add('task-buttons');
     editButton.classList.add('edit-button');
     deleteButton.classList.add('delete-button');
 
     newTask.textContent = taskText;
+    deadline.textContent = 'Срок: ' + taskDate;
     editButton.textContent = '✎';
     deleteButton.textContent = '✕';
 
+    newTask.appendChild(deadline);
     buttons.appendChild(editButton);
     buttons.appendChild(deleteButton);
     newTask.appendChild(buttons);
@@ -131,12 +157,12 @@ function addTask(value) {
     editTask(editButton, newTask);
     deleteTask(deleteButton, newTask);
     dragAndDrop(newTask);
-    saveTask(taskText, value, newTask.id);
+    saveTask(taskText, taskDate, value, newTask.id, rawDate);
 
     currentInput.value = '';
 }
 
-function saveTask(taskText, value, id) {
+function saveTask(taskText, taskDate, value, id, rawDate) {
     let savedTasks = JSON.parse(localStorage.getItem('tasks'));
     if (savedTasks === null) {
         savedTasks = [];
@@ -145,7 +171,9 @@ function saveTask(taskText, value, id) {
     const task = {
         id: id,
         text: taskText,
-        column: value
+        column: value,
+        deadline: taskDate,
+        rawDate: rawDate
     }
 
     savedTasks.push(task);
@@ -188,13 +216,44 @@ function deleteTask(deleteButton, newTask) {
     })
 }
 
-function dragAndDrop(newTask) {
-    newTask.draggable = true;
+function convertDate(taskDate) {
+    const dateParts = taskDate.split('T');
+    
+    const datePart = dateParts[0].split('-').reverse().join('.');
+    const timePart = dateParts[1];
 
-    newTask.addEventListener('dragstart', () => {
-        draggableTask = newTask;
-    });
+    return datePart + ' | ' + timePart;
+}
 
+function differenceDate(rawDate) {
+    const dateNow = new Date();
+    const dateDeadline = new Date(rawDate);
+
+    const diffMs = dateDeadline - dateNow;
+    const dayMs = 1000 * 60 * 60 * 24;
+
+    return Math.round(diffMs / dayMs);
+}
+
+function warningDeadline(rawDate) {
+    const diff = differenceDate(rawDate);
+
+    if (diff <= 4) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function warningTaskColor(taskElement, rawDate, column) {
+    if (column === 'done' || !warningDeadline(rawDate)) {
+        taskElement.classList.remove('task-item-warning');
+    } else {
+        taskElement.classList.add('task-item-warning');
+    }
+}
+
+function initDropZones() {
     containerToDo.addEventListener('dragover', (event) => {
         event.preventDefault();
     });
@@ -217,6 +276,7 @@ function dragAndDrop(newTask) {
         savedTasks.forEach(task => {
             if (draggableTask.id === task.id) {
                 task.column = "todo";
+                warningTaskColor(draggableTask, task.rawDate, "todo");
             }
         });
         localStorage.setItem('tasks', JSON.stringify(savedTasks));
@@ -230,6 +290,7 @@ function dragAndDrop(newTask) {
         savedTasks.forEach(task => {
             if (draggableTask.id === task.id) {
                 task.column = "in-progress";
+                warningTaskColor(draggableTask, task.rawDate, "in-progress");
             }
         });
         localStorage.setItem('tasks', JSON.stringify(savedTasks));
@@ -243,6 +304,7 @@ function dragAndDrop(newTask) {
         savedTasks.forEach(task => {
             if (draggableTask.id === task.id) {
                 task.column = "review";
+                warningTaskColor(draggableTask, task.rawDate, "review");
             }
         });
         localStorage.setItem('tasks', JSON.stringify(savedTasks));
@@ -256,10 +318,19 @@ function dragAndDrop(newTask) {
         savedTasks.forEach(task => {
             if (draggableTask.id === task.id) {
                 task.column = "done";
+                warningTaskColor(draggableTask, task.rawDate, "done");
             }
         });
         localStorage.setItem('tasks', JSON.stringify(savedTasks));
     })
+}
+
+function dragAndDrop(newTask) {
+    newTask.draggable = true;
+
+    newTask.addEventListener('dragstart', () => {
+        draggableTask = newTask;
+    });
 
     newTask.addEventListener('dragend', () => {
         draggableTask = null;
