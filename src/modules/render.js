@@ -1,0 +1,49 @@
+import { convertDate, warningTaskColor } from './deadline.js';
+import { editTask, deleteTask } from './tasks.js';
+import { dragAndDrop } from './dragAndDrop.js';
+
+export function loadTasks(task) {
+    const savedTasks = JSON.parse(localStorage.getItem('tasks'));
+    if (savedTasks !== null) {
+        savedTasks.forEach(task => {
+            renderTask(task);    
+        })
+    }
+}
+
+export function renderTask(task) {
+    const columnElement = document.getElementById('task-' + task.column);
+    if (!columnElement) {
+        return;
+    }
+
+    const newTask = document.createElement('div');
+    const deadline = document.createElement('div');
+    const buttons = document.createElement('div');
+    const deleteButton = document.createElement('button');
+    const editButton = document.createElement('button');
+
+    newTask.id = task.id;
+
+    newTask.classList.add('task-item');
+    warningTaskColor(newTask, task.deadline, task.column);
+    deadline.classList.add('task-deadline');
+    buttons.classList.add('task-buttons');
+    editButton.classList.add('edit-button');
+    deleteButton.classList.add('delete-button');
+
+    newTask.textContent = task.text;
+    deadline.textContent = 'Срок: ' + convertDate(task.deadline);
+    editButton.textContent = '✎';
+    deleteButton.textContent = '✕';
+
+    newTask.appendChild(deadline);
+    buttons.appendChild(editButton);
+    buttons.appendChild(deleteButton);
+    newTask.appendChild(buttons);
+    columnElement.appendChild(newTask);
+
+    editTask(editButton, newTask);
+    deleteTask(deleteButton, newTask);
+    dragAndDrop(newTask);
+}
