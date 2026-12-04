@@ -1,6 +1,7 @@
 import { convertDate, warningTaskColor } from './deadline.js';
 import { editTask, deleteTask } from './tasks.js';
 import { dragAndDrop } from './dragAndDrop.js';
+import { EDIT_ICON, DELETE_ICON, CLOCK_ICON } from './icons.js';
 
 export function loadTasks(task) {
     const savedTasks = JSON.parse(localStorage.getItem('tasks'));
@@ -34,8 +35,9 @@ export function renderTask(task) {
 
     newTask.textContent = task.text;
     deadline.textContent = 'Срок: ' + convertDate(task.deadline);
-    editButton.textContent = '✎';
-    deleteButton.textContent = '✕';
+    editButton.innerHTML = EDIT_ICON;
+    deleteButton.innerHTML = DELETE_ICON;
+    deadline.innerHTML = CLOCK_ICON + deadline.textContent;
 
     newTask.appendChild(deadline);
     buttons.appendChild(editButton);

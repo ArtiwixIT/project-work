@@ -6,7 +6,7 @@
 
 body {
     font-family: 'Nunito', sans-serif;
-    background-color: #f0ffff;
+    background-color: #bababa;
     padding: 20px;
 }
 
@@ -23,40 +23,42 @@ header h1 {
     justify-content: center;
 }
 
-/*  */
-
 .section {
     display: flex;
     flex-direction: column;
-    background-color: #f0f0f072;
+    background-color: #f2f9ff;
     width: 300px;
     min-width: 200px;
-    border-radius: 10px;
+    border-radius: 15px;
     padding: 15px;
     gap: 10px;
     box-shadow: 0 2px 4px #0000001a;
 }
 
 .section h3 {
-    text-align: center;
-    margin-bottom: 10px;
+    text-align: left;
+    margin: 10px 0px 15px 0px;
+    font-size: 23px;
+    font-weight: 800;
+    color: #142f5e;
 }
 
 .task {
     display: flex;
     flex-direction: column;
     gap: 8px; 
-    min-height: 80px;
+    min-height: 110px;
     margin-bottom: 15px;
     background-color: #0000000b;
-    border-radius: 9px;
+    border-radius: 11px;
 }
 
 .task-item {
     background-color: #ffffff; 
     padding: 10px; 
-    border-radius: 6px; 
+    border-radius: 11px; 
     box-shadow: 0 2px 4px #0000001a;
+    min-height: 110px;
     cursor: grab;
 }
 
@@ -75,16 +77,17 @@ header h1 {
 }
 
 .task-deadline {
-    padding: 5px;
-    background-color: #e3e3e3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 0px 5px 0px;
+    gap: 5px;
+    
     text-align: center;
-    color: #000000;
+    color: #142f5e;
     border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    font-weight: 300;
+    font-weight: 500;
     font-size: 13px;
-    margin: 5px 75px 0px 0px;
 }
 
 .task-buttons {
@@ -95,11 +98,14 @@ header h1 {
 }
 
 .edit-button {
-    padding: 5px;
+    display: flex;
+    align-items: center;
+    padding: 6px;
     background-color: #4f86c9;
+    background-image: linear-gradient(to bottom, #6d9ee9, #3c78d3);
     color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 7px;
     cursor: pointer;
     font-weight: 600;
     margin-right: 5px;
@@ -112,11 +118,16 @@ header h1 {
 }
 
 .delete-button {
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    background-color: #4f86c9;
+    background-image: linear-gradient(to bottom, #fd7a78, #dc272e);
     padding: 5px;
     background-color: #c94f4f;
     color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 7px;
     cursor: pointer;
     font-weight: 600;
 }
@@ -128,25 +139,35 @@ header h1 {
 }
 
 .task-input {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
     padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #dbe2f4;
+    border-radius: 11px;
 }
 
 .date-input {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
     padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #dbe2f4;
+    border-radius: 11px;
 }
 
 .add-task {
+    display: flex;
     padding: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
     background-color: #4f86c9;
+    background-image: linear-gradient(to bottom, #6d9ee9, #3c78d3);
     color: #ffffff;
     border: none;
-    border-radius: 4px;
+    border-radius: 11px;
     cursor: pointer;
-    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
 }
 
 .add-task:hover {
