@@ -6,14 +6,20 @@
 
 body {
     font-family: 'Nunito', sans-serif;
-    background-color: #bababa;
+    background-color: #fdfdfd;
+    min-height: 100%;
     padding: 20px;
+    background: linear-gradient(to bottom right, #c4e7ee48, #83c0ea);
+    background-attachment: fixed;
 }
 
 header h1 {
     padding-top: 50px;
     padding-bottom: 30px;
     text-align: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: #142f5e;
 }
 
 .board { 
@@ -26,18 +32,53 @@ header h1 {
 .section {
     display: flex;
     flex-direction: column;
-    background-color: #f2f9ff;
+    background-color: #edf5fc;
     width: 300px;
     min-width: 200px;
-    border-radius: 15px;
+    border: 2px solid #ffffff;
+    border-radius: 20px;
     padding: 15px;
     gap: 10px;
-    box-shadow: 0 2px 4px #0000001a;
+    box-shadow: 0 4px 10px #2f5d9e7d;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 0px;
+}
+
+.wrapper .circle-to-do {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, #a5c5f7, #3663b2);
+}
+
+.wrapper .circle-in-progress {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, #c9b4fb, #605ad2);
+}
+
+.wrapper .circle-review {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, #f7d6a5, #b27c36);
+}
+
+.wrapper .circle-done {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, #a5eeca, #289677);
 }
 
 .section h3 {
     text-align: left;
-    margin: 10px 0px 15px 0px;
     font-size: 23px;
     font-weight: 800;
     color: #142f5e;
@@ -57,23 +98,28 @@ header h1 {
     background-color: #ffffff; 
     padding: 10px; 
     border-radius: 11px; 
-    box-shadow: 0 2px 4px #0000001a;
+    box-shadow: 0 2px 7px #0000001a;
     min-height: 110px;
     cursor: grab;
 }
 
 .task-item:hover {
-    background-color: #ebfcff; 
-    box-shadow: 0 2px 2px #0aa1ff90;
+    background-color: #f2fafc; 
+    box-shadow: 0 2px 7px #0aa1ff90;
     transition: background-color 0.5s, box-shadow 0.5s;
 }
 
 .task-item-warning {
     background-color: #fee0e0; 
     padding: 10px; 
-    border-radius: 6px; 
+    border-radius: 11px;
     box-shadow: 0 2px 4px #ff00009b;
+    min-height: 110px;
     cursor: grab;
+}
+
+.task-item-warning .task-deadline {
+    color: #ff0000;
 }
 
 .task-deadline {
@@ -113,8 +159,8 @@ header h1 {
 
 .edit-button:hover {
     transform: translateY(-1px);
-    background-color: #4f86c9cb;
-    transition: background-color 0.2s, transform 0.5s;
+    background-image: linear-gradient(to bottom,#82adf0,#4f86c9);
+    transition: transform 0.5s;
 }
 
 .delete-button {
@@ -134,8 +180,8 @@ header h1 {
 
 .delete-button:hover {
     transform: translateY(-1px);
-    background-color: #c94f4fbd;
-    transition: background-color 0.2s, transform 0.5s;
+    background-image: linear-gradient(to bottom, #f7a0a0, #e35959);
+    transition: transform 0.5s;
 }
 
 .task-input {
@@ -161,6 +207,7 @@ header h1 {
     font-weight: 700;
     background-color: #4f86c9;
     background-image: linear-gradient(to bottom, #6d9ee9, #3c78d3);
+    box-shadow: 0 4px 10px #2c56927d;
     color: #ffffff;
     border: none;
     border-radius: 11px;
@@ -173,7 +220,8 @@ header h1 {
 .add-task:hover {
     transform: translateY(-1px);
     background-color: #064b9f;
-    transition: background-color 0.2s, transform 0.2s;
+    background-image: linear-gradient(to bottom,#82adf0,#4f86c9);
+    transition: background-color 0.2s, background-image 1s, transform 0.2s;
 }
 
 .is-dragging {
