@@ -18,3 +18,16 @@ export const containerToDo = document.getElementById('task-todo');
 export const containerInProgress = document.getElementById('task-in-progress');
 export const containerReview = document.getElementById('task-review');
 export const containerDone = document.getElementById('task-done');
+
+export const buttonTagToDo = document.getElementById("tag-to-do-btn");
+export const buttonTagInProgress = document.getElementById("tag-in-progress-btn");
+export const buttonTagReview = document.getElementById("tag-review-btn");
+export const buttonTagDone = document.getElementById("tag-done-btn");
+
+export const popupTag = document.getElementById("popup-tag");
+export const closeButton = popupTag.querySelector('.close-button');
+
+export const tagInput = document.getElementById('tag-name');
+export const addTagButton = popupTag.querySelector('.add-tag-btn');
+export const tagsList = document.getElementById('tags-list');
+export const saveTagButton = popupTag.querySelector('.save-tag-btn');

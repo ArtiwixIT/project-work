@@ -40,6 +40,21 @@ export function renderTask(task) {
     deadline.innerHTML = CLOCK_ICON + deadline.textContent;
 
     newTask.appendChild(deadline);
+
+    if (task.tags && task.tags.length > 0) {
+        const tagsContainer = document.createElement('div');
+        tagsContainer.classList.add('task-tags');
+
+        task.tags.forEach((tagText) => {
+            const tagItem = document.createElement('span');
+            tagItem.classList.add('task-tag-badge');
+            tagItem.textContent = tagText;
+            tagsContainer.appendChild(tagItem);
+        });
+
+        newTask.appendChild(tagsContainer);
+    }
+
     buttons.appendChild(editButton);
     buttons.appendChild(deleteButton);
     newTask.appendChild(buttons);

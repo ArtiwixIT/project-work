@@ -194,6 +194,8 @@ header h1 {
 
 .date-input {
     font-family: 'Nunito', sans-serif;
+    min-width: 0;
+    width: 100%;
     font-weight: 600;
     padding: 8px;
     border: 1px solid #dbe2f4;
@@ -226,4 +228,210 @@ header h1 {
 
 .is-dragging {
     border: 2px dashed;
+}
+
+.popup {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    background-color: #0000007b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+
+.popup.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popup-task-tag {
+    display: flex;
+    flex-direction: column;
+    background-color: #edf5fc;
+    width: 400px;
+    min-width: 200px;
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    gap: 10px;
+    box-shadow: 0 4px 10px #2f5d9e7d;
+}
+
+.popup-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.popup-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.save-tag-btn {
+    display: flex;
+    padding: 11px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    background-color: #4f86c9;
+    background-image: linear-gradient(to bottom, #6d9ee9, #3c78d3);
+    box-shadow: 0 4px 10px #2c56927d;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+}
+
+.save-tag-btn:hover {
+    transform: translateY(-1px);
+    background-color: #064b9f;
+    background-image: linear-gradient(to bottom,#82adf0,#4f86c9);
+    transition: background-color 0.2s, background-image 1s, transform 0.2s;
+}
+
+.tag-input {
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    padding: 8px;
+    border: 1px solid #dbe2f4;
+    border-radius: 11px;
+}
+
+.add-tag-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-tag-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    background-color: #4f86c9;
+    background-image: linear-gradient(to bottom, #7faaec, #3c78d3);
+    box-shadow: 0 4px 10px #2c56927d;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.add-tag-btn:hover {
+    transform: translateY(-1px);
+    background-color: #064b9f;
+    background-image: linear-gradient(to bottom, #82adf0, #4f86c9);
+    transition: background-color 0.2s, background-image 1s, transform 0.2s;
+}
+
+.tags-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #dbe2f4;
+    border-radius: 14px;
+}
+
+.tag-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: #f4f6f9;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tag-row.selected {
+    background-color: #d7e9ff;
+    font-weight: 700;
+}
+
+.tag-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 12px;
+    color: #ffffff;
+}
+
+.tag-row.selected .tag-checkbox {
+    background-color: #3c78d3;
+    border-color: #3c78d3;
+}
+
+.task-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.task-tag-badge {
+    display: flex;
+    align-items: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2c5692;
+    background-color: #e4eefb;
+    border: 1px solid #c7dbf7;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.task-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+}
+
+.add-task-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #142f5e;
+    background-color: #ffffff;
+    border: 1px solid #dbe2f4;
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.add-task-tag img {
+    width: 20px;
+    height: 20px;
 }

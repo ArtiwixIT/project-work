@@ -16,6 +16,7 @@ import { convertDate, warningTaskColor } from './deadline.js';
 import { dragAndDrop } from './dragAndDrop.js';
 import { saveTask } from './storage.js';
 import { EDIT_ICON, DELETE_ICON, CLOCK_ICON } from './icons.js';
+import { selectedTags, clearSelectedTags } from './popup.js';
 
 export function addTask(value) {
     let currentInput;
@@ -55,6 +56,10 @@ export function addTask(value) {
         alert('Введите задачу');
         return;
     }
+    if (taskDeadline === '') {
+        alert('Введите срок задачи');
+        return;
+    }
 
     const newTask = document.createElement('div');
     const deadline = document.createElement('div');
@@ -79,17 +84,35 @@ export function addTask(value) {
     deadline.innerHTML = CLOCK_ICON + deadline.textContent;
 
     newTask.appendChild(deadline);
+
+    if (selectedTags.length > 0) {
+        const tagsContainer = document.createElement('div');
+        tagsContainer.classList.add('task-tags');
+
+        selectedTags.forEach((tagText) => {
+            const tagBadge = document.createElement('span');
+            tagBadge.classList.add('task-tag-badge');
+            tagBadge.textContent = tagText;
+            tagsContainer.appendChild(tagBadge);
+        });
+
+        newTask.appendChild(tagsContainer);
+    }
+
     buttons.appendChild(editButton);
     buttons.appendChild(deleteButton);
     newTask.appendChild(buttons);
     currentContainer.appendChild(newTask);
-    
+
     editTask(editButton, newTask);
     deleteTask(deleteButton, newTask);
     dragAndDrop(newTask);
-    saveTask(taskText, value, newTask.id, taskDeadline);
+    saveTask(taskText, value, newTask.id, taskDeadline, [...selectedTags]);
+
+    clearSelectedTags();
 
     currentInput.value = '';
+    currentDate.value = '';
 }
 
 export function editTask(editButton, newTask) {

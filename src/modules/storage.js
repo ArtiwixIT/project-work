@@ -1,4 +1,4 @@
-export function saveTask(taskText, value, id, deadline) {
+export function saveTask(taskText, value, id, deadline, tags) {
     let savedTasks = JSON.parse(localStorage.getItem('tasks'));
     if (savedTasks === null) {
         savedTasks = [];
@@ -8,7 +8,8 @@ export function saveTask(taskText, value, id, deadline) {
         id: id,
         text: taskText,
         column: value,
-        deadline: deadline
+        deadline: deadline,
+        tags: tags
     }
 
     savedTasks.push(task);

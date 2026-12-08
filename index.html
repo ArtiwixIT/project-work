@@ -22,7 +22,13 @@
             </div>
             <div class="task" id="task-todo"></div>
             <input type="text" class="task-input" placeholder="Напишите задачу">
-            <input type="datetime-local" id="datetime" class="date-input"/>
+            <div class="task-controls">
+                <input type="datetime-local" id="datetime" class="date-input"/>
+                <button class="add-task-tag" id="tag-to-do-btn">
+                    <img src="./src/assets/icons/tag.svg" alt="plus" width="23">
+                    Тег
+                </button>
+            </div>
             <button class="add-task" id="add-todo-btn">
                 <img src="./src/assets/icons/plus.svg" alt="plus" width="23">
                 Добавить
@@ -35,7 +41,13 @@
             </div>
             <div class="task" id="task-in-progress"></div>
             <input type="text" class="task-input" placeholder="Напишите задачу">
-            <input type="datetime-local" id="datetime" class="date-input"/>
+            <div class="task-controls">
+                <input type="datetime-local" id="datetime" class="date-input"/>
+                <button class="add-task-tag" id="tag-in-progress-btn">
+                    <img src="./src/assets/icons/tag.svg" alt="plus" width="23">
+                    Тег
+                </button>
+            </div>
             <button class="add-task" id="add-in-progress-btn">
                 <img src="./src/assets/icons/plus.svg" alt="plus" width="23">
                 Добавить
@@ -48,7 +60,13 @@
             </div>
             <div class="task" id="task-review"></div>
             <input type="text" class="task-input" placeholder="Напишите задачу">
-            <input type="datetime-local" id="datetime" class="date-input"/>
+            <div class="task-controls">
+                <input type="datetime-local" id="datetime" class="date-input"/>
+                <button class="add-task-tag" id="tag-review-btn">
+                    <img src="./src/assets/icons/tag.svg" alt="plus" width="23">
+                    Тег
+                </button>
+            </div>
             <button class="add-task" id="add-review-btn">
                 <img src="./src/assets/icons/plus.svg" alt="plus" width="23">
                 Добавить
@@ -61,13 +79,42 @@
             </div>
             <div class="task" id="task-done"></div>
             <input type="text" class="task-input" placeholder="Напишите задачу">
-            <input type="datetime-local" id="datetime" class="date-input"/>
+            <div class="task-controls">
+                <input type="datetime-local" id="datetime" class="date-input"/>
+                <button class="add-task-tag" id="tag-done-btn">
+                    <img src="./src/assets/icons/tag.svg" alt="plus" width="23">
+                    Тег
+                </button>
+            </div>
             <button class="add-task" id="add-done-btn">
                 <img src="./src/assets/icons/plus.svg" alt="plus" width="23">
                 Добавить
             </button>
         </div>
     </main>
+    <div class="popup" id="popup-tag">
+        <div class="popup-task-tag">
+            <div class="popup-container">
+                <div class="popup-title">
+                    <h3>Добавление тегов к задаче</h3>
+                    <button class="close-button">✖</button>
+                </div>
+                <div class="popup-info">
+                    <label for="tag-name" class="popup-label">Введите тег</label>
+                    <div class="add-tag-section">
+                        <input type="text" class="tag-input" id="tag-name" placeholder="Например, Backend">
+                        <button class="add-tag-btn">
+                            <img src="./src/assets/icons/plus.svg" alt="plus" width="23">
+                        </button>
+                    </div>
+                    <label for="tag-name" class="popup-label">Ранее использовались</label>
+                    <div class="tags-list" id="tags-list"></div>
+                </div>
+            </div>
+        <button class="save-tag-btn">Сохранить</button>
+    </div>
+    </div>
+
     <script type="module" src="./src/main.js"></script>
 </body>
 </html>
